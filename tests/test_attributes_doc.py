@@ -44,7 +44,7 @@ class TestAttributesDoc:
 
         # assert
         assert Foo3.__doc__ == "Foo Doc"
-        assert Foo3.__doc_a__ == "a Doc"  # ty: ignore[unresolved-attribute]
+        assert Foo3.__doc_a__ == "a Doc"  # ty: ignore[missing-attribute]
         assert get_doc(Foo3, "a") == "a Doc"
         assert not hasattr(Foo3, "__doc_b__")
         assert get_doc(Foo3, "b") is None
@@ -59,9 +59,9 @@ class TestAttributesDoc:
             c = 3
 
         # assert
-        assert Foo4.__doc_a__ == "a Doc"  # ty: ignore[unresolved-attribute]
+        assert Foo4.__doc_a__ == "a Doc"  # ty: ignore[missing-attribute]
         assert get_doc(Foo4, "a") == "a Doc"
-        assert Foo4.__doc_b__ == "a Doc"  # ty: ignore[unresolved-attribute]
+        assert Foo4.__doc_b__ == "a Doc"  # ty: ignore[missing-attribute]
         assert get_doc(Foo4, "b") == "a Doc"
         assert not hasattr(Foo4, "__doc_c__")
         assert get_doc(Foo4, "c") is None
